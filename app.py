@@ -159,9 +159,9 @@ elif choice == "Test / Verify":
                         best_score = -1
                         
                         for name, db_embedding in db.items():
-                            db_emb_tensor = torch.tensor(db_embedding).to(DEVICE)
-                            test_emb_tensor = torch.tensor(test_emb).to(DEVICE)
-                            score = F.cosine_similarity(test_emb_tensor.unsqueeze(0), db_emb_tensor.unsqueeze(0)).item()
+                            db_emb_tensor = torch.tensor(db_embedding).to(DEVICE).view(1, -1)
+                            test_emb_tensor = torch.tensor(test_emb).to(DEVICE).view(1, -1)
+                            score = F.cosine_similarity(test_emb_tensor, db_emb_tensor).item()
                             
                             if score > best_score:
                                 best_score = score
